@@ -7,9 +7,15 @@ import { useState } from 'react';
 import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_NAVIGATION = {
-  brandName: 'InvoiceFlow',
-  homeLabel: 'Home',
-  homeHref: '#hero',
+  logo: 'YourBrand',
+  logoHref: '/',
+  navItems: [
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Contact', href: '#contact' },
+  ],
   ctaText: 'Get Started',
   ctaHref: '/signup',
 } as const;
@@ -26,46 +32,55 @@ export default function Navigation(props: NavigationProps) {
     setIsOpen(false);
   };
 
+  const handleLogoClick = () => {
+    navigate(config.logoHref);
+  };
+
   const handleCtaClick = () => {
     navigate(config.ctaHref);
-    setIsOpen(false);
   };
 
   return (
-    <section id="navigation" className="bg-background text-foreground border-b border-border">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="navigation"
+      className="bg-background text-foreground border-b border-border sticky top-0 z-50 backdrop-blur-sm bg-background/95"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand */}
+          {/* Logo */}
           <div className="flex-shrink-0">
-            <button
-              onClick={() => handleNavClick(config.homeHref)}
-              className="text-xl font-bold text-primary hover:text-primary/90 transition-colors"
-              data-editable-href="homeHref"
-              data-href={config.homeHref}
+            <Button
+              variant="ghost"
+              className="text-xl font-bold text-primary hover:text-primary/80 p-0 h-auto"
+              onClick={handleLogoClick}
+              data-editable-href="logoHref"
+              data-href={config.logoHref}
             >
-              <span data-editable="brandName">{config.brandName}</span>
-            </button>
+              <span data-editable="logo">{config.logo}</span>
+            </Button>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              <button
-                onClick={() => handleNavClick(config.homeHref)}
-                className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-                data-editable-href="homeHref"
-                data-href={config.homeHref}
+          <nav className="hidden md:flex items-center space-x-8">
+            {config.navItems.map((item, idx) => (
+              <Button
+                key={idx}
+                variant="ghost"
+                className="text-foreground hover:text-primary hover:bg-accent transition-colors"
+                onClick={() => handleNavClick(item.href)}
+                data-editable-href={`navItems[${idx}].href`}
+                data-href={item.href}
               >
-                <span data-editable="homeLabel">{config.homeLabel}</span>
-              </button>
-            </div>
-          </div>
+                <span data-editable={`navItems[${idx}].label`}>{item.label}</span>
+              </Button>
+            ))}
+          </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex">
             <Button
-              onClick={handleCtaClick}
               className="bg-primary text-primary-foreground hover:bg-primary/90"
+              onClick={handleCtaClick}
               data-editable-href="ctaHref"
               data-href={config.ctaHref}
             >
@@ -73,53 +88,42 @@ export default function Navigation(props: NavigationProps) {
             </Button>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile Menu Button */}
           <div className="md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon"
                   className="text-foreground hover:text-primary hover:bg-accent"
                   aria-label="Open menu"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent
-                side="right"
-                className="bg-card text-card-foreground w-[300px] sm:w-[400px]"
-              >
-                <div className="flex flex-col space-y-6 mt-6">
-                  {/* Mobile Brand */}
-                  <div className="flex items-center justify-between">
-                    <button
-                      onClick={() => handleNavClick(config.homeHref)}
-                      className="text-xl font-bold text-primary hover:text-primary/90 transition-colors"
-                      data-editable-href="homeHref"
-                      data-href={config.homeHref}
-                    >
-                      <span data-editable="brandName">{config.brandName}</span>
-                    </button>
-                  </div>
-
+              <SheetContent side="right" className="bg-background text-foreground border-border">
+                <div className="flex flex-col space-y-6 mt-8">
                   {/* Mobile Navigation Links */}
-                  <div className="flex flex-col space-y-4">
-                    <button
-                      onClick={() => handleNavClick(config.homeHref)}
-                      className="text-left text-foreground hover:text-primary px-3 py-2 text-base font-medium transition-colors border-b border-border"
-                      data-editable-href="homeHref"
-                      data-href={config.homeHref}
-                    >
-                      <span data-editable="homeLabel">{config.homeLabel}</span>
-                    </button>
-                  </div>
+                  <nav className="flex flex-col space-y-4">
+                    {config.navItems.map((item, idx) => (
+                      <Button
+                        key={idx}
+                        variant="ghost"
+                        className="justify-start text-lg text-foreground hover:text-primary hover:bg-accent"
+                        onClick={() => handleNavClick(item.href)}
+                        data-editable-href={`navItems[${idx}].href`}
+                        data-href={item.href}
+                      >
+                        <span data-editable={`navItems[${idx}].label`}>{item.label}</span>
+                      </Button>
+                    ))}
+                  </nav>
 
                   {/* Mobile CTA */}
-                  <div className="pt-4">
+                  <div className="pt-6 border-t border-border">
                     <Button
-                      onClick={handleCtaClick}
                       className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      onClick={handleCtaClick}
                       data-editable-href="ctaHref"
                       data-href={config.ctaHref}
                     >
@@ -131,7 +135,7 @@ export default function Navigation(props: NavigationProps) {
             </Sheet>
           </div>
         </div>
-      </nav>
+      </div>
     </section>
   );
 }
