@@ -7,14 +7,12 @@ import { useState } from 'react';
 import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_NAVIGATION = {
-  logo: 'YourBrand',
-  logoHref: '/',
+  brandText: 'Brand',
+  brandHref: '/',
   navItems: [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Features', href: '#features' },
+    { label: 'Call-to-Action', href: '#cta' },
   ],
   ctaText: 'Get Started',
   ctaHref: '/signup',
@@ -32,8 +30,8 @@ export default function Navigation(props: NavigationProps) {
     setIsOpen(false);
   };
 
-  const handleLogoClick = () => {
-    navigate(config.logoHref);
+  const handleBrandClick = () => {
+    navigate(config.brandHref);
   };
 
   const handleCtaClick = () => {
@@ -47,29 +45,29 @@ export default function Navigation(props: NavigationProps) {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Brand */}
           <div className="flex-shrink-0">
             <Button
               variant="ghost"
-              className="text-xl font-bold text-primary hover:text-primary/80 p-0 h-auto"
-              onClick={handleLogoClick}
-              data-editable-href="logoHref"
-              data-href={config.logoHref}
+              onClick={handleBrandClick}
+              data-editable-href="brandHref"
+              data-href={config.brandHref}
+              className="text-xl font-bold hover:bg-accent hover:text-accent-foreground p-2"
             >
-              <span data-editable="logo">{config.logo}</span>
+              <span data-editable="brandText">{config.brandText}</span>
             </Button>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-1">
             {config.navItems.map((item, idx) => (
               <Button
                 key={idx}
                 variant="ghost"
-                className="text-foreground hover:text-primary hover:bg-accent transition-colors"
                 onClick={() => handleNavClick(item.href)}
                 data-editable-href={`navItems[${idx}].href`}
                 data-href={item.href}
+                className="text-foreground hover:bg-accent hover:text-accent-foreground px-4 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 <span data-editable={`navItems[${idx}].label`}>{item.label}</span>
               </Button>
@@ -77,12 +75,12 @@ export default function Navigation(props: NavigationProps) {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex">
+          <div className="hidden md:flex items-center">
             <Button
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={handleCtaClick}
               data-editable-href="ctaHref"
               data-href={config.ctaHref}
+              className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-2 rounded-md text-sm font-medium transition-colors"
             >
               <span data-editable="ctaText">{config.ctaText}</span>
             </Button>
@@ -95,24 +93,40 @@ export default function Navigation(props: NavigationProps) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="text-foreground hover:text-primary hover:bg-accent"
+                  className="text-foreground hover:bg-accent hover:text-accent-foreground"
                   aria-label="Open menu"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-background text-foreground border-border">
-                <div className="flex flex-col space-y-6 mt-8">
-                  {/* Mobile Navigation Links */}
-                  <nav className="flex flex-col space-y-4">
+              <SheetContent
+                side="right"
+                className="bg-background text-foreground border-border w-80"
+              >
+                <div className="flex flex-col space-y-4 mt-8">
+                  {/* Mobile Brand */}
+                  <div className="pb-4 border-b border-border">
+                    <Button
+                      variant="ghost"
+                      onClick={handleBrandClick}
+                      data-editable-href="brandHref"
+                      data-href={config.brandHref}
+                      className="text-xl font-bold hover:bg-accent hover:text-accent-foreground w-full justify-start p-2"
+                    >
+                      <span data-editable="brandText">{config.brandText}</span>
+                    </Button>
+                  </div>
+
+                  {/* Mobile Navigation */}
+                  <nav className="flex flex-col space-y-2">
                     {config.navItems.map((item, idx) => (
                       <Button
                         key={idx}
                         variant="ghost"
-                        className="justify-start text-lg text-foreground hover:text-primary hover:bg-accent"
                         onClick={() => handleNavClick(item.href)}
                         data-editable-href={`navItems[${idx}].href`}
                         data-href={item.href}
+                        className="text-foreground hover:bg-accent hover:text-accent-foreground justify-start px-4 py-3 text-base font-medium"
                       >
                         <span data-editable={`navItems[${idx}].label`}>{item.label}</span>
                       </Button>
@@ -120,12 +134,12 @@ export default function Navigation(props: NavigationProps) {
                   </nav>
 
                   {/* Mobile CTA */}
-                  <div className="pt-6 border-t border-border">
+                  <div className="pt-4 border-t border-border">
                     <Button
-                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                       onClick={handleCtaClick}
                       data-editable-href="ctaHref"
                       data-href={config.ctaHref}
+                      className="bg-primary text-primary-foreground hover:bg-primary/90 w-full py-3 text-base font-medium"
                     >
                       <span data-editable="ctaText">{config.ctaText}</span>
                     </Button>
